@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plataforma Interactiva de Verbos Irregulares</title>
+    <!-- Librería de iconos vectoriales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        @page {
+            size: letter;
+            margin: 10mm;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2c3e50;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #4f46e5, #3730a3);
+            color: white;
+            padding: 35px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 8px 0 0 0;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* VISTA 1: PÁGINA PRINCIPAL */
+        #home-view {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .welcome-text {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #475569;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .category-card {
+            padding: 35px 20px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+
+        .category-card i {
+            font-size: 45px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .category-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .category-card p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 400;
+            opacity: 0.85;
+            line-height: 1.4;
+        }
+
+        .cc-g1 { background: linear-gradient(135deg, #a7f3d0, #d1fae5); color: #065f46; border: 1px solid #6ee7b7; }
+        .cc-g2 { background: linear-gradient(135deg, #fde68a, #fef3c7); color: #92400e; border: 1px solid #fcd34d; }
+        .cc-g3 { background: linear-gradient(135deg, #fecaca, #fee2e2); color: #991b1b; border: 1px solid #fca5a5; }
+
+        /* VISTA 2: PÁGINAS DE CATEGORÍAS */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #334155;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: #1e293b;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .group-title {
+            font-size: 16px;
+            font-weight: 700;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .g1 { background-color: #d1fae5; color: #065f46; border-left: 5px solid #059669; }
+        .g2 { background-color: #fef3c7; color: #92400e; border-left: 5px solid #d97706; }
+        .g3 { background-color: #fee2e2; color: #991b1b; border-left: 5px solid #dc2626; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 12px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            text-align: left;
+            padding: 10px;
+            border-bottom: 2px solid #cbd5e1;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .num-col { font-weight: bold; color: #94a3b8; width: 30px; }
+        .verb-col { font-weight: 600; width: 25%; }
+        
+        .verb-icon {
+            margin-right: 10px;
+            display: inline-block;
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .g1 .verb-icon { color: #059669; }
+        .g2 .verb-icon { color: #d97706; }
+        .g3 .verb-icon { color: #dc2626; }
+
+        .line-space {
+            border-bottom: 1px dashed #cbd5e1;
+            display: inline-block;
+            width: 95%;
+            height: 18px;
+        }
+
+        /* ==========================================================================
+           MODAL INTERACTIVO CON TODO EL CONTENIDO TOTALMENTE CENTRADO
+           ========================================================================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            position: relative;
+            text-align: center; /* Fuerza el centrado de bloques internos */
+            transform: scale(0.8);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease-in-out;
+        }
+
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); opacity: 1; }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: #f1f5f9;
+            border: none;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            font-size: 16px;
+            color: #64748b;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .close-modal-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+
+        #modal-spanish-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 25px 0;
+            text-transform: capitalize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        /* Contenedor de tiempos en columna y 100% centrado */
+        .modal-time-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .time-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .time-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #94a3b8; /* Gris técnico */
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .time-value {
+            font-size: 26px; /* Fuentes robustas y grandes */
+            font-weight: 700;
+            color: #1e293b;
+            letter-spacing: 0.5px;
+        }
+
+        /* Variaciones dinámicas de color para el título en Spanish */
+        .modal-g1 { color: #059669 !important; }
+        .modal-g2 { color: #d97706 !important; }
+        .modal-g3 { color: #dc2626 !important; }
+
+        @media print {
+            body { background-color: #fff; padding: 0; }
+            .container { padding: 0; box-shadow: none; }
+            #home-view, .back-btn, .modal-overlay { display: none !important; }
+            .page-view { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- PÁGINA PRINCIPAL -->
+    <div id="home-view">
+        <header>
+            <h1>Irregular Verbs App</h1>
+            <p>Guía Visual Interactiva de Aprendizaje</p>
+        </header>
+        
+        <p class="welcome-text">¡Hola! Elige una categoría para empezar a estudiar los verbos en su página dedicada:</p>
+        
+        <div class="category-grid">
+            <div class="category-card cc-g1" onclick="navigateTo('page-group1')">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Group 1</h3>
+                <p><strong>No Change</strong><br>Verbos que se escriben exactamente igual en Presente y Pasado.</p>
+            </div>
+            
+            <div class="category-card cc-g2" onclick="navigateTo('page-group2')">
+                <i class="fa-solid fa-bolt-lightning"></i>
+                <h3>Group 2</h3>
+                <p><strong>Small Change</strong><br>Verbos con variaciones ligeras en su escritura al cambiar de tiempo.</p>
+            </div>
+            
+            <div class="category-card cc-g3" onclick="navigateTo('page-group3')">
+                <i class="fa-solid fa-star"></i>
+                <h3>Group 3</h3>
+                <p><strong>Complete Change</strong><br>Verbos que se transforman drásticamente en tiempo Pasado.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- PÁGINA APARTE: GRUPO 1 -->
+    <div id="page-group1" class="page-view">
+        <button class="back-btn" onclick="navigateTo('home-view')"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</button>
+        
+        <div class="group-title g1">Group 1 - No Change (Sin Cambios)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th class="num-col">#</th>
+                    <th>Spanish</th>
+                    <th>Present</th>
+                    <th>Past</th>
+                    <th>Future</th>
+                    <th style="width: 30%;">My Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="zoomVerb('cortar', 'cut', 'cut', 'will cut', 'fa-scissors', 'modal-g1')"><td class="num-col">1</td><td class="verb-col"><i class="fa-solid fa-scissors verb-icon"></i>cortar</td><td>cut</td><td>cut</td><td>will cut</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('poner', 'put', 'put', 'will put', 'fa-hand-holding-drop', 'modal-g1')"><td class="num-col">2</td><td class="verb-col"><i class="fa-solid fa-hand-holding-drop verb-icon"></i>poner</td><td>put</td><td>put</td><td>will put</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('golpear', 'hit', 'hit', 'will hit', 'fa-hand-fist', 'modal-g1')"><td class="num-col">3</td><td class="verb-col"><i class="fa-solid fa-hand-fist verb-icon"></i>golpear</td><td>hit</td><td>hit</td><td>will hit</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('costar', 'cost', 'cost', 'will cost', 'fa-tags', 'modal-g1')"><td class="num-col">4</td><td class="verb-col"><i class="fa-solid fa-tags verb-icon"></i>costar</td><td>cost</td><td>cost</td><td>will cost</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('dejar', 'let', 'let', 'will let', 'fa-door-open', 'modal-g1')"><td class="num-col">5</td><td class="verb-col"><i class="fa-solid fa-door-open verb-icon"></i>dejar</td><td>let</td><td>let</td><td>will let</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('establecer', 'set', 'set', 'will set', 'fa-sliders', 'modal-g1')"><td class="num-col">6</td><td class="verb-col"><i class="fa-solid fa-sliders verb-icon"></i>establecer</td><td>set</td><td>set</td><td>will set</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('cerrar', 'shut', 'shut', 'will shut', 'fa-rectangle-xmark', 'modal-g1')"><td class="num-col">7</td><td class="verb-col"><i class="fa-solid fa-rectangle-xmark verb-icon"></i>cerrar</td><td>shut</td><td>shut</td><td>will shut</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('herir', 'hurt', 'hurt', 'will hurt', 'fa-band-aid', 'modal-g1')"><td class="num-col">8</td><td class="verb-col"><i class="fa-solid fa-band-aid verb-icon"></i>herir</td><td>hurt</td><td>hurt</td><td>will hurt</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('esparcir', 'spread', 'spread', 'will spread', 'fa-arrows-up-down-left-right', 'modal-g1')"><td class="num-col">9</td><td class="verb-col"><i class="fa-solid fa-arrows-up-down-left-right verb-icon"></i>esparcir</td><td>spread</td><td>spread</td><td>will spread</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('explotar', 'burst', 'burst', 'will burst', 'fa-bomb', 'modal-g1')"><td class="num-col">10</td><td class="verb-col"><i class="fa-solid fa-bomb verb-icon"></i>explotar</td><td>burst</td><td>burst</td><td>will burst</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('dividir', 'split', 'split', 'will split', 'fa-scissors', 'modal-g1')"><td class="num-col">11</td><td class="verb-col"><i class="fa-solid fa-scissors verb-icon"></i>dividir</td><td>split</td><td>split</td><td>will split</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('apostar', 'bet', 'bet', 'will bet', 'fa-dice', 'modal-g1')"><td class="num-col">12</td><td class="verb-col"><i class="fa-solid fa-dice verb-icon"></i>apostar</td><td>bet</td><td>bet</td><td>will bet</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('transmitir', 'broadcast', 'broadcast', 'will broadcast', 'fa-tower-broadcast', 'modal-g1')"><td class="num-col">13</td><td class="verb-col"><i class="fa-solid fa-tower-broadcast verb-icon"></i>transmitir</td><td>broadcast</td><td>broadcast</td><td>will broadcast</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('lanzar', 'cast', 'cast', 'will cast', 'fa-wand-magic-sparkles', 'modal-g1')"><td class="num-col">14</td><td class="verb-col"><i class="fa-solid fa-wand-magic-sparkles verb-icon"></i>lanzar</td><td>cast</td><td>cast</td><td>will cast</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('encajar', 'fit', 'fit', 'will fit', 'fa-shirt', 'modal-g1')"><td class="num-col">15</td><td class="verb-col"><i class="fa-solid fa-shirt verb-icon"></i>encajar</td><td>fit</td><td>fit</td><td>will fit</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('leer', 'read', 'read', 'will read', 'fa-book-open', 'modal-g1')"><td class="num-col">16</td><td class="verb-col"><i class="fa-solid fa-book-open verb-icon"></i>leer</td><td>read</td><td>read</td><td>will read</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('deshacerse', 'rid', 'rid', 'will rid', 'fa-trash-can', 'modal-g1')"><td class="num-col">17</td><td class="verb-col"><i class="fa-solid fa-trash-can verb-icon"></i>deshacerse</td><td>rid</td><td>rid</td><td>will rid</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('empujar', 'thrust', 'thrust', 'will thrust', 'fa-arrow-up-from-bracket', 'modal-g1')"><td class="num-col">18</td><td class="verb-col"><i class="fa-solid fa-arrow-up-from-bracket verb-icon"></i>empujar</td><td>thrust</td><td>thrust</td><td>will thrust</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('molestar', 'upset', 'upset', 'will upset', 'fa-face-frown', 'modal-g1')"><td class="num-col">19</td><td class="verb-col"><i class="fa-solid fa-face-frown verb-icon"></i>molestar</td><td>upset</td><td>upset</td><td>will upset</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('mojar', 'wet', 'wet', 'will wet', 'fa-droplet', 'modal-g1')"><td class="num-col">20</td><td class="verb-col"><i class="fa-solid fa-droplet verb-icon"></i>mojar</td><td>wet</td><td>wet</td><td>will wet</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('abandonar', 'quit', 'quit', 'will quit', 'fa-right-from-bracket', 'modal-g1')"><td class="num-col">21</td><td class="verb-col"><i class="fa-solid fa-right-from-bracket verb-icon"></i>abandonar</td><td>quit</td><td>quit</td><td>will quit</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('tejer', 'knit', 'knit', 'will knit', 'fa-mitten', 'modal-g1')"><td class="num-col">22</td><td class="verb-col"><i class="fa-solid fa-mitten verb-icon"></i>tejer</td><td>knit</td><td>knit</td><td>will knit</td><td><span class="line-space"></span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- PÁGINA APARTE: GRUPO 2 -->
+    <div id="page-group2" class="page-view">
+        <button class="back-btn" onclick="navigateTo('home-view')"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</button>
+        
+        <div class="group-title g2">Group 2 - Small Change (Cambio Pequeño)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th class="num-col">#</th>
+                    <th>Spanish</th>
+                    <th>Present</th>
+                    <th>Past</th>
+                    <th>Future</th>
+                    <th style="width: 30%;">My Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="zoomVerb('mantener', 'keep', 'kept', 'will keep', 'fa-box-archive', 'modal-g2')"><td class="num-col">23</td><td class="verb-col"><i class="fa-solid fa-box-archive verb-icon"></i>mantener</td><td>keep</td><td>kept</td><td>will keep</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('dormir', 'sleep', 'slept', 'will sleep', 'fa-bed', 'modal-g2')"><td class="num-col">24</td><td class="verb-col"><i class="fa-solid fa-bed verb-icon"></i>dormir</td><td>sleep</td><td>slept</td><td>will sleep</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('sentir', 'feel', 'felt', 'will feel', 'fa-heart', 'modal-g2')"><td class="num-col">25</td><td class="verb-col"><i class="fa-solid fa-heart verb-icon"></i>sentir</td><td>feel</td><td>felt</td><td>will feel</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('salir', 'leave', 'left', 'will leave', 'fa-door-open', 'modal-g2')"><td class="num-col">26</td><td class="verb-col"><i class="fa-solid fa-door-open verb-icon"></i>salir</td><td>leave</td><td>left</td><td>will leave</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('significar', 'mean', 'meant', 'will mean', 'fa-quote-left', 'modal-g2')"><td class="num-col">27</td><td class="verb-col"><i class="fa-solid fa-quote-left verb-icon"></i>significar</td><td>mean</td><td>meant</td><td>will mean</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('tratar', 'deal', 'dealt', 'will deal', 'fa-handshake', 'modal-g2')"><td class="num-col">28</td><td class="verb-col"><i class="fa-solid fa-handshake verb-icon"></i>tratar</td><td>deal</td><td>dealt</td><td>will deal</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('perder', 'lose', 'lost', 'will lose', 'fa-circle-minus', 'modal-g2')"><td class="num-col">29</td><td class="verb-col"><i class="fa-solid fa-circle-minus verb-icon"></i>perder</td><td>lose</td><td>lost</td><td>will lose</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('enviar', 'send', 'sent', 'will send', 'fa-paper-plane', 'modal-g2')"><td class="num-col">30</td><td class="verb-col"><i class="fa-solid fa-paper-plane verb-icon"></i>enviar</td><td>send</td><td>sent</td><td>will send</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('construir', 'build', 'built', 'will build', 'fa-hammer', 'modal-g2')"><td class="num-col">31</td><td class="verb-col"><i class="fa-solid fa-hammer verb-icon"></i>construir</td><td>build</td><td>built</td><td>will build</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('prestar', 'lend', 'lent', 'will lend', 'fa-hand-holding-hand', 'modal-g2')"><td class="num-col">32</td><td class="verb-col"><i class="fa-solid fa-hand-holding-hand verb-icon"></i>prestar</td><td>lend</td><td>lent</td><td>will lend</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('gastar', 'spend', 'spent', 'will spend', 'fa-credit-card', 'modal-g2')"><td class="num-col">33</td><td class="verb-col"><i class="fa-solid fa-credit-card verb-icon"></i>gastar</td><td>spend</td><td>spent</td><td>will spend</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('oler', 'smell', 'smelt', 'will smell', 'fa-wind', 'modal-g2')"><td class="num-col">34</td><td class="verb-col"><i class="fa-solid fa-wind verb-icon"></i>oler</td><td>smell</td><td>smelt</td><td>will smell</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('aprender', 'learn', 'learnt', 'will learn', 'fa-graduation-cap', 'modal-g2')"><td class="num-col">35</td><td class="verb-col"><i class="fa-solid fa-graduation-cap verb-icon"></i>aprender</td><td>learn</td><td>learnt</td><td>will learn</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('soñar', 'dream', 'dreamt', 'will dream', 'fa-cloud-moon', 'modal-g2')"><td class="num-col">36</td><td class="verb-col"><i class="fa-solid fa-cloud-moon verb-icon"></i>soñar</td><td>dream</td><td>dreamt</td><td>will dream</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('quemar', 'burn', 'burnt', 'will burn', 'fa-fire', 'modal-g2')"><td class="num-col">37</td><td class="verb-col"><i class="fa-solid fa-fire verb-icon"></i>quemar</td><td>burn</td><td>burnt</td><td>will burn</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('derramar', 'spill', 'spilt', 'will spill', 'fa-faucet-drip', 'modal-g2')"><td class="num-col">38</td><td class="verb-col"><i class="fa-solid fa-faucet-drip verb-icon"></i>derramar</td><td>spill</td><td>spilt</td><td>will spill</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('inclinarse', 'bend', 'bent', 'will bend', 'fa-code-branch', 'modal-g2')"><td class="num-col">39</td><td class="verb-col"><i class="fa-solid fa-code-branch verb-icon"></i>inclinarse</td><td>bend</td><td>bent</td><td>will bend</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('vender', 'sell', 'sold', 'will sell', 'fa-cart-shopping', 'modal-g2')"><td class="num-col">40</td><td class="verb-col"><i class="fa-solid fa-cart-shopping verb-icon"></i>vender</td><td>sell</td><td>sold</td><td>will sell</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('contar', 'tell', 'told', 'will tell', 'fa-comments', 'modal-g2')"><td class="num-col">41</td><td class="verb-col"><i class="fa-solid fa-comments verb-icon"></i>contar</td><td>tell</td><td>told</td><td>will tell</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('encontrar', 'find', 'found', 'will find', 'fa-magnifying-glass', 'modal-g2')"><td class="num-col">42</td><td class="verb-col"><i class="fa-solid fa-magnifying-glass verb-icon"></i>encontrar</td><td>find</td><td>found</td><td>will find</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('tener', 'have', 'had', 'will have', 'fa-briefcase', 'modal-g2')"><td class="num-col">43</td><td class="verb-col"><i class="fa-solid fa-briefcase verb-icon"></i>tener</td><td>have</td><td>had</td><td>will have</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('oír', 'hear', 'heard', 'will hear', 'fa-ear-listen', 'modal-g2')"><td class="num-col">44</td><td class="verb-col"><i class="fa-solid fa-ear-listen verb-icon"></i>oír</td><td>hear</td><td>heard</td><td>will hear</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('sostener', 'hold', 'held', 'will hold', 'fa-hand', 'modal-g2')"><td class="num-col">45</td><td class="verb-col"><i class="fa-solid fa-hand verb-icon"></i>sostener</td><td>hold</td><td>held</td><td>will hold</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('hacer', 'make', 'made', 'will make', 'fa-wrench', 'modal-g2')"><td class="num-col">46</td><td class="verb-col"><i class="fa-solid fa-wrench verb-icon"></i>hacer</td><td>make</td><td>made</td><td>will make</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('decir', 'say', 'said', 'will say', 'fa-comment-dots', 'modal-g2')"><td class="num-col">47</td><td class="verb-col"><i class="fa-solid fa-comment-dots verb-icon"></i>decir</td><td>say</td><td>said</td><td>will say</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('pagar', 'pay', 'paid', 'will pay', 'fa-money-bill-wave', 'modal-g2')"><td class="num-col">48</td><td class="verb-col"><i class="fa-solid fa-money-bill-wave verb-icon"></i>pagar</td><td>pay</td><td>paid</td><td>will pay</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('estar de pie', 'stand', 'stood', 'will stand', 'fa-person', 'modal-g2')"><td class="num-col">49</td><td class="verb-col"><i class="fa-solid fa-person verb-icon"></i>estar de pie</td><td>stand</td><td>stood</td><td>will stand</td><td><span class="line-space"></span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <!-- PÁGINA APARTE: GRUPO 3 -->
+    <div id="page-group3" class="page-view">
+        <button class="back-btn" onclick="navigateTo('home-view')"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</button>
+        
+        <div class="group-title g3">Group 3 - Complete Change (Cambio Completo)</div>
+        <table>
+            <thead>
+                <tr>
+                    <th class="num-col">#</th>
+                    <th>Spanish</th>
+                    <th>Present</th>
+                    <th>Past</th>
+                    <th>Future</th>
+                    <th style="width: 30%;">My Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="zoomVerb('ir', 'go', 'went', 'will go', 'fa-person-walking', 'modal-g3')"><td class="num-col">50</td><td class="verb-col"><i class="fa-solid fa-person-walking verb-icon"></i>ir</td><td>go</td><td>went</td><td>will go</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('ver', 'see', 'saw', 'will see', 'fa-eye', 'modal-g3')"><td class="num-col">51</td><td class="verb-col"><i class="fa-solid fa-eye verb-icon"></i>ver</td><td>see</td><td>saw</td><td>will see</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('comer', 'eat', 'ate', 'will eat', 'fa-utensils', 'modal-g3')"><td class="num-col">52</td><td class="verb-col"><i class="fa-solid fa-utensils verb-icon"></i>comer</td><td>eat</td><td>ate</td><td>will eat</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('tomar', 'take', 'took', 'will take', 'fa-hand-holding', 'modal-g3')"><td class="num-col">53</td><td class="verb-col"><i class="fa-solid fa-hand-holding verb-icon"></i>tomar</td><td>take</td><td>took</td><td>will take</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('escribir', 'write', 'wrote', 'will write', 'fa-pen-clip', 'modal-g3')"><td class="num-col">54</td><td class="verb-col"><i class="fa-solid fa-pen-clip verb-icon"></i>escribir</td><td>write</td><td>wrote</td><td>will write</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('hablar', 'speak', 'spoke', 'will speak', 'fa-bullhorn', 'modal-g3')"><td class="num-col">55</td><td class="verb-col"><i class="fa-solid fa-bullhorn verb-icon"></i>hablar</td><td>speak</td><td>spoke</td><td>will speak</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('dar', 'give', 'gave', 'will give', 'fa-gift', 'modal-g3')"><td class="num-col">56</td><td class="verb-col"><i class="fa-solid fa-gift verb-icon"></i>dar</td><td>give</td><td>gave</td><td>will give</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('hacer', 'do', 'did', 'will do', 'fa-gears', 'modal-g3')"><td class="num-col">57</td><td class="verb-col"><i class="fa-solid fa-gears verb-icon"></i>hacer</td><td>do</td><td>did</td><td>will do</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('venir', 'come', 'came', 'will come', 'fa-door-closed', 'modal-g3')"><td class="num-col">58</td><td class="verb-col"><i class="fa-solid fa-door-closed verb-icon"></i>venir</td><td>come</td><td>came</td><td>will come</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('beber', 'drink', 'drank', 'will drink', 'fa-glass-water', 'modal-g3')"><td class="num-col">59</td><td class="verb-col"><i class="fa-solid fa-glass-water verb-icon"></i>beber</td><td>drink</td><td>drank</td><td>will drink</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('comenzar', 'begin', 'began', 'will begin', 'fa-play', 'modal-g3')"><td class="num-col">60</td><td class="verb-col"><i class="fa-solid fa-play verb-icon"></i>comenzar</td><td>begin</td><td>began</td><td>will begin</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('romper', 'break', 'broke', 'will break', 'fa-heart-crack', 'modal-g3')"><td class="num-col">61</td><td class="verb-col"><i class="fa-solid fa-heart-crack verb-icon"></i>romper</td><td>break</td><td>broke</td><td>will break</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('elegir', 'choose', 'chose', 'will choose', 'fa-check-to-slot', 'modal-g3')"><td class="num-col">62</td><td class="verb-col"><i class="fa-solid fa-check-to-slot verb-icon"></i>elegir</td><td>choose</td><td>chose</td><td>will choose</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('conducir', 'drive', 'drove', 'will drive', 'fa-car', 'modal-g3')"><td class="num-col">63</td><td class="verb-col"><i class="fa-solid fa-car verb-icon"></i>conducir</td><td>drive</td><td>drove</td><td>will drive</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('caer', 'fall', 'fell', 'will fall', 'fa-arrow-down', 'modal-g3')"><td class="num-col">64</td><td class="verb-col"><i class="fa-solid fa-arrow-down verb-icon"></i>caer</td><td>fall</td><td>fell</td><td>will fall</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('olvidar', 'forget', 'forgot', 'will forget', 'fa-brain', 'modal-g3')"><td class="num-col">65</td><td class="verb-col"><i class="fa-solid fa-brain verb-icon"></i>olvidar</td><td>forget</td><td>forgot</td><td>will forget</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('crecer', 'grow', 'grew', 'will grow', 'fa-seedling', 'modal-g3')"><td class="num-col">66</td><td class="verb-col"><i class="fa-solid fa-seedling verb-icon"></i>crecer</td><td>grow</td><td>grew</td><td>will grow</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('conocer', 'know', 'knew', 'will know', 'fa-lightbulb', 'modal-g3')"><td class="num-col">67</td><td class="verb-col"><i class="fa-solid fa-lightbulb verb-icon"></i>conocer</td><td>know</td><td>knew</td><td>will know</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('montar', 'ride', 'rode', 'will ride', 'fa-bicycle', 'modal-g3')"><td class="num-col">68</td><td class="verb-col"><i class="fa-solid fa-bicycle verb-icon"></i>montar</td><td>ride</td><td>rode</td><td>will ride</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('correr', 'run', 'ran', 'will run', 'fa-person-running', 'modal-g3')"><td class="num-col">69</td><td class="verb-col"><i class="fa-solid fa-person-running verb-icon"></i>correr</td><td>run</td><td>ran</td><td>will run</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('cantar', 'sing', 'sang', 'will sing', 'fa-microphone', 'modal-g3')"><td class="num-col">70</td><td class="verb-col"><i class="fa-solid fa-microphone verb-icon"></i>cantar</td><td>sing</td><td>sang</td><td>will sing</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('nadar', 'swim', 'swam', 'will swim', 'fa-person-swimming', 'modal-g3')"><td class="num-col">71</td><td class="verb-col"><i class="fa-solid fa-person-swimming verb-icon"></i>nadar</td><td>swim</td><td>swam</td><td>will swim</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('lanzar', 'throw', 'threw', 'will throw', 'fa-baseball', 'modal-g3')"><td class="num-col">72</td><td class="verb-col"><i class="fa-solid fa-baseball verb-icon"></i>lanzar</td><td>throw</td><td>threw</td><td>will throw</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('volar', 'fly', 'flew', 'will fly', 'fa-plane', 'modal-g3')"><td class="num-col">73</td><td class="verb-col"><i class="fa-solid fa-plane verb-icon"></i>volar</td><td>fly</td><td>flew</td><td>will fly</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('dibujar', 'draw', 'drew', 'will draw', 'fa-palette', 'modal-g3')"><td class="num-col">74</td><td class="verb-col"><i class="fa-solid fa-palette verb-icon"></i>dibujar</td><td>draw</td><td>drew</td><td>will draw</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('congelar', 'freeze', 'froze', 'will freeze', 'fa-snowflake', 'modal-g3')"><td class="num-col">75</td><td class="verb-col"><i class="fa-solid fa-snowflake verb-icon"></i>congelar</td><td>freeze</td><td>froze</td><td>will freeze</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('robar', 'steal', 'stole', 'will steal', 'fa-mask', 'modal-g3')"><td class="num-col">76</td><td class="verb-col"><i class="fa-solid fa-mask verb-icon"></i>robar</td><td>steal</td><td>stole</td><td>will steal</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('despertar', 'wake', 'woke', 'will wake', 'fa-sun', 'modal-g3')"><td class="num-col">77</td><td class="verb-col"><i class="fa-solid fa-sun verb-icon"></i>despertar</td><td>wake</td><td>woke</td><td>will wake</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('vestir', 'wear', 'wore', 'will wear', 'fa-glasses', 'modal-g3')"><td class="num-col">78</td><td class="verb-col"><i class="fa-solid fa-glasses verb-icon"></i>vestir</td><td>wear</td><td>wore</td><td>will wear</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('ganar', 'win', 'won', 'will win', 'fa-trophy', 'modal-g3')"><td class="num-col">79</td><td class="verb-col"><i class="fa-solid fa-trophy verb-icon"></i>ganar</td><td>win</td><td>won</td><td>will win</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('traer', 'bring', 'brought', 'will bring', 'fa-boxes-packing', 'modal-g3')"><td class="num-col">80</td><td class="verb-col"><i class="fa-solid fa-boxes-packing verb-icon"></i>traer</td><td>bring</td><td>brought</td><td>will bring</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('comprar', 'buy', 'bought', 'will buy', 'fa-bag-shopping', 'modal-g3')"><td class="num-col">81</td><td class="verb-col"><i class="fa-solid fa-bag-shopping verb-icon"></i>comprar</td><td>buy</td><td>bought</td><td>will buy</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('atrapar', 'catch', 'caught', 'will catch', 'fa-mitten', 'modal-g3')"><td class="num-col">82</td><td class="verb-col"><i class="fa-solid fa-mitten verb-icon"></i>atrapar</td><td>catch</td><td>caught</td><td>will catch</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('pelear', 'fight', 'fought', 'will fight', 'fa-user-shield', 'modal-g3')"><td class="num-col">83</td><td class="verb-col"><i class="fa-solid fa-user-shield verb-icon"></i>pelear</td><td>fight</td><td>fought</td><td>will fight</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('enseñar', 'teach', 'taught', 'will teach', 'fa-chalkboard-user', 'modal-g3')"><td class="num-col">84</td><td class="verb-col"><i class="fa-solid fa-chalkboard-user verb-icon"></i>enseñar</td><td>teach</td><td>taught</td><td>will teach</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('pensar', 'think', 'thought', 'will think', 'fa-icons', 'modal-g3')"><td class="num-col">85</td><td class="verb-col"><i class="fa-solid fa-icons verb-icon"></i>pensar</td><td>think</td><td>thought</td><td>will think</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('convertirse', 'become', 'became', 'will become', 'fa-wand-magic-sparkles', 'modal-g3')"><td class="num-col">86</td><td class="verb-col"><i class="fa-solid fa-wand-magic-sparkles verb-icon"></i>convertirse</td><td>become</td><td>became</td><td>will become</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('morder', 'bite', 'bit', 'will bite', 'fa-tooth', 'modal-g3')"><td class="num-col">87</td><td class="verb-col"><i class="fa-solid fa-tooth verb-icon"></i>morder</td><td>bite</td><td>bit</td><td>will bite</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('surgir', 'arise', 'arose', 'will arise', 'fa-arrow-trend-up', 'modal-g3')"><td class="num-col">88</td><td class="verb-col"><i class="fa-solid fa-arrow-trend-up verb-icon"></i>surgir</td><td>arise</td><td>arose</td><td>will arise</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('esconder', 'hide', 'hid', 'will hide', 'fa-eye-slash', 'modal-g3')"><td class="num-col">89</td><td class="verb-col"><i class="fa-solid fa-eye-slash verb-icon"></i>esconder</td><td>hide</td><td>hid</td><td>will hide</td><td><span class="line-space"></span></td></tr>
+                <tr onclick="zoomVerb('desgastar', 'tear', 'tore', 'will tear', 'fa-scissors', 'modal-g3')"><td class="num-col">90</td><td class="verb-col"><i class="fa-solid fa-scissors verb-icon"></i>desgastar</td><td>tear</td><td>tore</td><td>will tear</td><td><span class="line-space"></span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- COMPONENTE MODAL INTERACTIVO TOTALMENTE CENTRADO -->
+<div id="verb-modal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="close-modal-btn" onclick="closeModal(null)"><i class="fa-solid fa-xmark"></i></button>
+        
+        <!-- Título principal en Español -->
+        <h2 id="modal-spanish-title"></h2>
+        
+        <!-- Columna 100% centrada con los tres tiempos principales -->
+        <div class="modal-time-column">
+            <div class="time-row">
+                <span class="time-label"><i class="fa-regular fa-calendar"></i> Present</span>
+                <span id="modal-present" class="time-value"></span>
+            </div>
+            <div class="time-row">
+                <span class="time-label"><i class="fa-solid fa-clock-rotate-left"></i> Past</span>
+                <span id="modal-past" class="time-value"></span>
+            </div>
+            <div class="time-row">
+                <span class="time-label"><i class="fa-solid fa-arrow-right-long"></i> Future</span>
+                <span id="modal-future" class="time-value"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Navegación entre las páginas completas
+    function navigateTo(viewId) {
+        document.getElementById('home-view').style.display = 'none';
+        const pages = document.querySelectorAll('.page-view');
+        pages.forEach(page => page.style.display = 'none');
+        
+        document.getElementById(viewId).style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Activar zoom y llenar datos en el Modal vertical
+    function zoomVerb(spanish, present, past, future, iconClass, groupColorClass) {
+        const modal = document.getElementById('verb-modal');
+        const titleElement = document.getElementById('modal-spanish-title');
+        
+        titleElement.className = ""; 
+        titleElement.classList.add(groupColorClass);
+        
+        titleElement.innerHTML = `<i class="fa-solid ${iconClass}"></i> ${spanish}`;
+        document.getElementById('modal-present').textContent = present;
+        document.getElementById('modal-past').textContent = past;
+        document.getElementById('modal-future').textContent = future;
+        
+        modal.classList.add('active');
+    }
+
+    // Cerrar el Modal
+    function closeModal(event) {
+        if (!event || event.target === document.getElementById('verb-modal')) {
+            document.getElementById('verb-modal').classList.remove('active');
+        }
+    }
+</script>
+
+</body>
+</html>
